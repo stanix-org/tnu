@@ -1,0 +1,19 @@
+[site]
+name = "TNU"
+description = """
+A linux distro compiled by Tinx
+"""
+package_manager = "xbps"
+author = {name = "Tayoky", email = "tayoky4848+tinx@gmail.com"}
+
+imports = [
+	"build-systems/make.toml",
+	"packages/autoconf.toml",
+]
+
+options = [
+	{name = "prefix",     default = "/usr/local"},
+	{name = "arch",       default = "x86_64"},
+	{name = "host",       default = "${arch}-tnu-linux-gnu"},
+	{name = "gnu_mirror", default = "https://ftp.gnu.org/gnu"},
+]
