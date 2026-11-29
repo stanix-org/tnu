@@ -9,6 +9,7 @@ author = {name = "Tayoky", email = "tayoky4848+tinx@gmail.com"}
 imports = [
 	"build-systems/make.toml",
 	"packages/autoconf.toml",
+	"packages/automake.toml",
 ]
 
 options = [
