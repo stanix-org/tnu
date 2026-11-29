@@ -1,0 +1,35 @@
+name: 'Build and Install C Dependency'
+description: 'Checkouts a repository, configures, builds, and installs it'
+
+inputs:
+  repository:
+    description: 'The GitHub repository (owner/repo)'
+    required: true
+  ref:
+    description: 'Branch, tag, or commit SHA'
+    required: true
+  path:
+    description: 'Target folder path for checkout'
+    required: true
+
+runs:
+  using: "composite"
+  steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+      with:
+        repository: ${{ inputs.repository }}
+        path: ${{ inputs.path }}
+        ref: ${{ inputs.ref }}
+
+    - name: Build Dependency
+      run: |
+        mkdir -p build-${{ inputs.path }}
+        cd build-${{ inputs.path }}
+        ../${{ inputs.path }}/configure
+        make
+      shell: bash
+    
+    - name: Install Dependency
+      run: sudo make -C build-${{ inputs.path }} install
+      shell: bash

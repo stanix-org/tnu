@@ -1,0 +1,40 @@
+name: run test
+
+on: [push, pull_request]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Install libutils
+      uses: ./.github/actions/build-dependency
+      with:
+        repository: 'stanix-org/libutils'
+        path: 'libutils'
+        ref: 'bc6a7b38e0f92bc9c0a0cd15223fecbffab99e5c'
+
+    - name: Install libtoml
+      uses: ./.github/actions/build-dependency
+      with:
+        repository: 'stanix-org/libtoml'
+        path: 'libtoml'
+        ref: '754a07da2a3dae81af73509083c1a0230f039bba'
+
+    - name: Install tinx
+      uses: ./.github/actions/build-dependency
+      with:
+        repository: 'stanix-org/tinx'
+        path: 'tinx'
+        ref: 'cfca6fecdbab93d165799f3647e52daa35d967da'
+
+    - name: Setup LD_LIBRARY_PATH
+      run: echo "LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH" >> $GITHUB_ENV
+
+    - name: Initalize build
+      run: mkdir -p build && tinx -C build init ..
+
+    - name: Check
+      run: tinx -C build check
