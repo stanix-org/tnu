@@ -8,7 +8,15 @@ hash = "954bd69b391edc12d6a4a51a2dd1476543da5c6bbf05a95b59dc0dd6fd4c2969"
 name    = "tool-autoconf-2.69"
 version = "2.69"
 source  = "autoconf-2.69"
-build_system = "make"
+configure = [
+	{ args = ["${source_dir}/configure", "--prefix=${prefix}"] },
+]
+build = [
+	{ args = ["make", "-j${parallelism}"] },
+]
+install = [
+	{ args = ["make", "install", "DESTDIR=${destdir}"] },
+]
 
 [[sources]]
 name    = "autoconf-2.72"
@@ -20,4 +28,12 @@ hash = "afb181a76e1ee72832f6581c0eddf8df032b83e2e0239ef79ebedc4467d92d6e"
 name    = "tool-autoconf-2.72"
 version = "2.72"
 source  = "autoconf-2.72"
-build_system = "make"
+configure = [
+	{ args = ["${source_dir}/configure", "--prefix=${prefix}"] },
+]
+build = [
+	{ args = ["make", "-j${parallelism}"] },
+]
+install = [
+	{ args = ["make", "install", "DESTDIR=${destdir}"] },
+]

@@ -14,7 +14,7 @@ jobs:
       with:
         repository: 'stanix-org/libutils'
         path: 'libutils'
-        ref: 'bc6a7b38e0f92bc9c0a0cd15223fecbffab99e5c'
+        ref: '481fac52c206a0e3168b85532f6879d08fc8f1b8'
 
     - name: Install libtoml
       uses: ./.github/actions/build-dependency
@@ -28,7 +28,7 @@ jobs:
       with:
         repository: 'stanix-org/tinx'
         path: 'tinx'
-        ref: 'cfca6fecdbab93d165799f3647e52daa35d967da'
+        ref: '04e9f98eb16f952d805a3cc881ee64711f009bb4'
 
     - name: Setup LD_LIBRARY_PATH
       run: echo "LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH" >> $GITHUB_ENV
