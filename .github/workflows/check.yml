@@ -9,32 +9,8 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v4
 
-    - name: Install libutils
-      uses: ./.github/actions/build-dependency
-      with:
-        repository: 'stanix-org/libutils'
-        path: 'libutils'
-        ref: '481fac52c206a0e3168b85532f6879d08fc8f1b8'
-
-    - name: Install libtoml
-      uses: ./.github/actions/build-dependency
-      with:
-        repository: 'stanix-org/libtoml'
-        path: 'libtoml'
-        ref: '754a07da2a3dae81af73509083c1a0230f039bba'
-
-    - name: Install tinx
-      uses: ./.github/actions/build-dependency
-      with:
-        repository: 'stanix-org/tinx'
-        path: 'tinx'
-        ref: '04e9f98eb16f952d805a3cc881ee64711f009bb4'
-
-    - name: Setup LD_LIBRARY_PATH
-      run: echo "LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH" >> $GITHUB_ENV
-
     - name: Initalize build
-      run: mkdir -p build && tinx -C build init ..
+      run: mkdir -p build && ./tinx.sh -C build init ..
 
     - name: Check
-      run: tinx -C build check
+      run: ./tinx.sh -C build check

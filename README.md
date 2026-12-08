@@ -2,11 +2,10 @@
 A linux distro compiled by tinx
 
 ## build
-Build and install tinx [https://github.com/stanix-org/tinx](https://github.com/stanix-org/tinx).  
-And then build the distro using it.
+You can use the boostrap script and do
 ```
 mkdir build
 cd build
-tinx init ..
-tinx install
+../tinx.sh init ..
+../tinx.sh install
 ```
