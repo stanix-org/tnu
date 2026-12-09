@@ -9,6 +9,7 @@ author = {name = "Tayoky", email = "tayoky4848+tinx@gmail.com"}
 imports = [
 	"packages/autoconf.toml",
 	"packages/automake.toml",
+	"packages/pkgconf.toml",
 	"packages/binutils.toml",
 	"packages/libgmp.toml",
 	"packages/libmpc.toml",
@@ -18,6 +19,6 @@ imports = [
 options = [
 	{name = "prefix",     default = "/usr/local"},
 	{name = "arch",       default = "x86_64"},
-	{name = "host",       default = "${arch}-tnu-linux-gnu"},
+	{name = "host",       default = "x86_64-tnu-linux-gnu"},
 	{name = "gnu_mirror", default = "https://ftp.gnu.org/gnu"},
 ]

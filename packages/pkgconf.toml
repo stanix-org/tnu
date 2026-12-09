@@ -1,0 +1,24 @@
+[[sources]]
+name = "pkgconf"
+version = "2.3.0"
+tar = "https://distfiles.ariadne.space/pkgconf/pkgconf-${version}.tar.gz"
+hash = "a2df680578e85f609f2fa67bd3d0fc0dc71b4bf084fc49119de84cd6ed28e723"
+subdir = "pkgconf-${version}"
+
+[[tools]]
+name = "tool-pkgconf"
+version = "2.3.0"
+source = "pkgconf"
+configure = [
+	{ args = ["${source_dir}/configure", "--prefix=${prefix}"] },
+]
+build = [
+	{ args = ["make", "-j${parallelism}"] },
+]
+install = [
+	{ args = ["make", "install", "DESTDIR=${destdir}"] },
+	{ args = ["ln", "-sf", "pkgconf", "${destdir}${prefix}/bin/pkg-config"] },
+	{ args = ["ln", "-sf", "pkgconf", "${destdir}${prefix}/bin/${host}-pkgconf"] },
+	{ args = ["ln", "-sf", "pkgconf", "${destdir}${prefix}/bin/${host}-pkg-config"] },
+	{ args = ["${top}/scripts/pkgconf-cross-personality.sh"], env = ["DESTDIR=${destdir}", "PREFIX=${prefix}", "TARGET=${host}"] },
+]
