@@ -1,0 +1,30 @@
+[[sources]]
+name = "linux"
+version = "7.1.8"
+tar = "https://www.kernel.org/pub/linux/kernel/v7.x/linux-${version}.tar.gz"
+hash = "d009dbfe9e28488e86ea7d434a4befa78de50be26727ef3fd988f41d11b14f16"
+subdir = "linux-${version}"
+prepare = [
+    { args = ["make", "mrproper"] },
+    { args = ["make", "x86_64_defconfig"] },
+    { args = ["./scripts/config", "--enable", "CONFIG_64BIT"] },
+    { args = ["./scripts/config", "--enable", "CONFIG_BINFMT_ELF"] },
+    { args = ["./scripts/config", "--enable", "CONFIG_BLK_DEV_INITRD"] },
+    { args = ["./scripts/config", "--enable", "CONFIG_SERIAL_8250"] },
+    { args = ["./scripts/config", "--enable", "CONFIG_SERIAL_8250_CONSOLE"] },
+    { args = ["./scripts/config", "--enable", "CONFIG_VIRTIO"] },
+    { args = ["./scripts/config", "--enable", "CONFIG_VIRTIO_PCI"] },
+    { args = ["make", "olddefconfig"] },
+]
+
+[[packages]]
+name = "linux-headers"
+version = "7.1.8"
+source = "linux"
+
+build = [
+    { args = ["make", "-C", "${source_dir}", "headers"] },
+]
+install = [
+    { args = ["make", "-C", "${source_dir}", "install_headers", "INSTALL_HDR_PATH=${destdir}${prefix}"] },
+]

@@ -7,6 +7,7 @@ package_manager = "xbps"
 author = {name = "Tayoky", email = "tayoky4848+tinx@gmail.com"}
 
 imports = [
+	"packages/linux.toml",
 	"packages/autoconf.toml",
 	"packages/automake.toml",
 	"packages/pkgconf.toml",
@@ -18,7 +19,7 @@ imports = [
 ]
 
 options = [
-	{name = "prefix",     default = "/usr/local"},
+	{name = "prefix",     default = "/usr"},
 	{name = "arch",       default = "x86_64"},
 	{name = "host",       default = "x86_64-tnu-linux-gnu"},
 	{name = "gnu_mirror", default = "https://ftp.gnu.org/gnu"},
