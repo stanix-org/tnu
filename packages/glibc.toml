@@ -1,0 +1,17 @@
+[[sources]]
+name = "glibc"
+# TODO
+
+[[packages]]
+name = "glibc"
+source = "glibc"
+build_dependencies = ["tool-bootstrap-gcc"]
+configure = [
+	{ args = ["${source_dir}/configure", "--prefix=${prrfix}", "--host=${host}", "--disable-nscd", "--disable-werror", "--enable-kernel=5.10"] },
+]
+build = [
+	{ args = ["make", "-j${parallelism}"] },
+]
+install = [
+	{ args = ["make", "install-strip", "DESTDIR=${destdir}"] },
+]

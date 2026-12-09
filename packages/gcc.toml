@@ -1,0 +1,72 @@
+[[sources]]
+name = "gcc"
+version = "12.2.0"
+tar = "${gnu_mirror}/gnu/gcc/gcc-${version}/gcc-${version}.tar.gz"
+hash = "ac6b317eb4d25444d87cf29c0d141dedc1323a1833ec9995211b13e1a851261c"
+subdir = "gcc-12.2.0"
+
+[[tools]]
+name = "tool-bootstrap-gcc"
+version = "12.2.0"
+source = "gcc"
+dependencies = ["tool-binutils", "tool-gmp", "tool-mpfr", "tool-mpc", "tool-zlib"]
+configure = [
+	{ args = [
+		"${SOURCE_DIR}/configure",
+		"--target=${host}",
+		"--prefix=${prefix}",
+		"--with-sysroot=${sysroot}",
+		"--disable-nls",
+		"--enable-languages=c,c++",
+		"--enable-initfini-array",
+		"--disable-multilib",
+		"--disable-libgomp",
+		"--disable-libquadmath",
+		"--disable-libssp",
+		"--enable-shared",
+		"--with-pic",
+		"--enable-threads=posix",
+		"--with-gmp=${prefix}/../gmp",
+		"--with-mpfr=${prefix}/../mpfr",
+		"--with-mpc=${prefix}/../mpc",
+		"--with-zlib=${prefix}/../zlib",
+	] },
+]
+build = [
+	{ args = ["make", "-j${parallelism}"] },
+]
+install = [
+	{ args = ["make", "install-strip", "DESTDIR=${destdir}"] },
+]
+
+[[tools]]
+name = "tool-gcc"
+version = "12.2.0"
+source = "gcc"
+dependencies = ["tool-binutils", "tool-gmp", "tool-mpfr", "tool-mpc", "tool-zlib"]
+build_dependencies = ["glibc"]
+configure = [
+	{ args = [
+		"${SOURCE_DIR}/configure",
+		"--target=${host}",
+		"--prefix=${prefix}",
+		"--with-sysroot=${sysroot}",
+		"--disable-nls",
+		"--enable-languages=c,c++",
+		"--enable-initfini-array",
+		"--disable-multilib",
+		"--enable-shared",
+		"--with-pic",
+		"--enable-threads=posix",
+		"--with-gmp=${prefix}/../gmp",
+		"--with-mpfr=${prefix}/../mpfr",
+		"--with-mpc=${prefix}/../mpc",
+		"--with-zlib=${prefix}/../zlib",
+	] },
+]
+build = [
+	{ args = ["make", "-j${parallelism}"] },
+]
+install = [
+	{ args = ["make", "install-strip", "DESTDIR=${destdir}"] },
+]
