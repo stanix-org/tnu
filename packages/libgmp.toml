@@ -1,0 +1,20 @@
+[[sources]]
+name = "libgmp"
+version = "6.3.0"
+tar = "${gnu_mirror}/gmp/gmp-${version}.tar.xz"
+hash = "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+subdir = "gmp-${version}"
+
+[[tools]]
+name = "tool-libgmp"
+version = "6.3.0"
+source = "libgmp"
+configure = [
+	{ args = ["${source_dir}/configure", "--prefix=${prefix}"] },
+]
+build = [
+	{ args = ["make", "-j${parallelism}"] },
+]
+install = [
+	{ args = ["make", "install-strip", "DESTDIR=${destdir}"] },
+]

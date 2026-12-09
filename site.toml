@@ -10,6 +10,9 @@ imports = [
 	"packages/autoconf.toml",
 	"packages/automake.toml",
 	"packages/binutils.toml",
+	"packages/libgmp.toml",
+	"packages/libmpc.toml",
+	"packages/libmpfr.toml",
 ]
 
 options = [
