@@ -8,6 +8,8 @@ author = {name = "Tayoky", email = "tayoky4848+tinx@gmail.com"}
 
 imports = [
 	"packages/linux.toml",
+	"packages/bison.toml",
+	"packages/flex.toml",
 	"packages/autoconf.toml",
 	"packages/automake.toml",
 	"packages/pkgconf.toml",

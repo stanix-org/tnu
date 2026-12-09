@@ -1,0 +1,14 @@
+[[sources]]
+name = "bison"
+version = "3.8.2"
+tar = "${gnu_mirror}/bison/bison-${version}.tar.gz"
+hash = "06c9e13bdf7eb24d4ceb6b59205a4f67c2c7e7213119644430fe82fbd14a0abb"
+subdir = "bison-${version}"
+
+[[tools]]
+name = "tool-bison"
+version = "3.8.2"
+source = "bison"
+configure = [{ args = ["${source_dir}/configure", "--prefix=${prefix}", "--docdir=${prefix}/share/doc/bison-3.8.2"] }]
+build = [{ args = ["make", "-j${parallelism}"] }]
+install = [{ args = ["make", "install-strip", "DESTDIR=${destdir}"] }]
