@@ -13,6 +13,6 @@ configure = [{ args = ["${source_dir}/configure", "--prefix=${prefix}", "--docdi
 build = [{ args = ["make", "-j${parallelism}"] }]
 install = [
     { args = ["make", "install-strip", "DESTDIR=${destdir}"] },
-    { args = ["ln", "-sv", "flex",   "${destdir}${prefix}/bin/lex"] },
-    { args = ["ln", "-sv", "flex.1", "${destdir}${prefix}/share/man/man1/lex.1"] },
+    { args = ["ln", "-sfv", "flex",   "${destdir}${prefix}/bin/lex"] },
+    { args = ["ln", "-sfv", "flex.1", "${destdir}${prefix}/share/man/man1/lex.1"] },
 ]
