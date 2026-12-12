@@ -8,6 +8,9 @@ tinx_boostrap_project () {
 	COMMIT="$3"
 	PROJECT_SOURCE_DIR="$BOOSTRAP_DIR/$PROJECT"
 	PROJECT_BUILD_DIR="$BOOSTRAP_DIR/build-$PROJECT"
+	
+	test -f "$PROJECT_BUILD_DIR/.tinx-bootstrapped-$COMMIT" && return 0
+
 	mkdir -p "$PROJECT_SOURCE_DIR"
 	if ! test -d "$PROJECT_SOURCE_DIR/.git" ; then
        		 # just -b to avoid warning
@@ -27,13 +30,14 @@ tinx_boostrap_project () {
 	(cd "$PROJECT_BUILD_DIR" && "$PROJECT_SOURCE_DIR/configure" --prefix="$BOOSTRAP_ENV")
 	make -C "$PROJECT_BUILD_DIR"
 	make -C "$PROJECT_BUILD_DIR" install
+
+	touch "$PROJECT_BUILD_DIR/.tinx-bootstrapped-$COMMIT"
 }
 
 tinx_boostrap () {
 	tinx_boostrap_project "libutils" "https://github.com/stanix-org/libutils" "d718745faaa78704e57ba7775420cc04c34b515a"
 	tinx_boostrap_project "libtoml" "https://github.com/stanix-org/libtoml" "754a07da2a3dae81af73509083c1a0230f039bba"
-	tinx_boostrap_project "tinx" "https://github.com/stanix-org/tinx" "6d2c970c147137f6d9dbb527ba51bde90335f510"
-	touch "$BOOSTRAP_DIR/.tinx-bootstrapped"
+	tinx_boostrap_project "tinx" "https://github.com/stanix-org/tinx" "3d7a25ea51c2cfe11b711a749d3c5c1b543ac298"
 }
 
 BUILD_DIR="$PWD"
@@ -72,9 +76,7 @@ export LD_LIBRARY_PATH="$BOOSTRAP_ENV/lib:$LD_LIBRARY_PATH"
 export LIBRARY_PATH="$BOOSTRAP_ENV/lib:$LIBRARY_PATH"
 export CPATH="$BOOSTRAP_ENV/include:$CPATH"
 
-if ! test -f "$BOOSTRAP_DIR/.tinx-bootstrapped" ; then
-	tinx_boostrap
-fi
+tinx_boostrap
 
 # passthrough the arguments to the real tinx binary
 tinx "$@"

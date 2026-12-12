@@ -6,6 +6,8 @@ A linux distro compiled by Tinx
 package_manager = "xbps"
 author = {name = "Tayoky", email = "tayoky4848+tinx@gmail.com"}
 
+artifact_url = "https://github.com/stanix-org/tnu/releases/download/nightly-artifacts"
+
 imports = [
 	"packages/linux.toml",
 	"packages/bison.toml",

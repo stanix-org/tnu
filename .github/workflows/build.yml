@@ -1,0 +1,31 @@
+name: Build
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Install build tools
+      run: sudo apt update && sudo apt install build-essential -y
+
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Symlink /var/lib/tinx/tools
+      run: sudo mkdir -p /var/lib/tinx && sudo ln -svf "$GITHUB_WORKSPACE/build/tools" /var/lib/tinx/tools
+
+    - name: Initalize build
+      run: mkdir -p build && ./tinx.sh -C build --container none init ..
+
+    - name: Check
+      run: ./tinx.sh -C build check
+
+    - name: Build tools
+      run: ./tinx.sh -C build package tool-flex tool-bison tool-binutils
+
+    - name: Upload build artifacts
+      if: github.event_name == 'push'
+      run: gh release upload nightly-artifacts build/tools/*.tar.gz
+      env:
+        GH_TOKEN: ${{ github.token }}
