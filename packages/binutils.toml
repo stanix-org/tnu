@@ -9,6 +9,6 @@ subdir = "binutils-2.44"
 name = "tool-binutils"
 version = "2.44"
 source = "binutils"
-configure = [{ args = ["${source_dir}/configure", "--target=${host}", "--prefix=${prefix}", "--with-sysroot=${sysroot}", "--disable-nls", "--disable-werror", "--enable-shared"] }]
+configure = [{ args = ["${source_dir}/configure", "--target=${host}", "--prefix=${prefix}", "--with-sysroot=${sysroot}", "--disable-nls", "--disable-werror", "--enable-shared", "--disable-gprofng"] }]
 build = [{ args = ["make", "-j${parallelism}"] }]
 install = [{ args = ["make", "install", "DESTDIR=${destdir}"] }]
