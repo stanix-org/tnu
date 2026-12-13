@@ -14,20 +14,17 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v4
 
-    - name: Symlink /var/lib/tinx/tools
-      run: sudo mkdir -p /var/lib/tinx && sudo ln -svf "$GITHUB_WORKSPACE/build/tools" /var/lib/tinx/tools
-
     - name: Initalize build
-      run: mkdir -p build && ./tinx.sh -C build --container none init ..
+      run: mkdir -p build && ./tinx.sh -C build --container root init ..
 
     - name: Check
       run: ./tinx.sh -C build check
 
     - name: Build tools
-      run: ./tinx.sh -C build package tool-flex tool-bison tool-binutils
+      run: sudo ./tinx.sh -C build package tool-flex tool-bison tool-binutils
 
     - name: Upload build artifacts
       if: github.event_name == 'push'
-      run: gh release upload nightly-artifacts build/tools/*.tar.gz
+      run: gh release upload --clobber nightly-artifacts build/tools/*.tar.gz
       env:
         GH_TOKEN: ${{ github.token }}
