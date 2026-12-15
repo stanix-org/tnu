@@ -10,6 +10,7 @@ name = "libmpc"
 version = "1.4.1"
 source = "libmpc"
 dependencies = ["tool-libgmp", "tool-libmpfr"]
+build_dependencies = ["tool-make"]
 configure = [
 	{ args = ["${source_dir}/configure", "--prefix=${prefix}"] },
 ]

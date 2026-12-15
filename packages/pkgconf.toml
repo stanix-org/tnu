@@ -9,6 +9,7 @@ subdir = "pkgconf-${version}"
 name = "tool-pkgconf"
 version = "2.3.0"
 source = "pkgconf"
+build_dependencies = ["tool-make"]
 configure = [
 	{ args = ["${source_dir}/configure", "--prefix=${prefix}"] },
 ]

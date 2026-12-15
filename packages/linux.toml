@@ -9,7 +9,7 @@ subdir = "linux-${version}"
 name = "linux-headers"
 version = "7.1.8"
 source = "linux"
-build_dependencies = ["tool-bison", "tool-flex"]
+build_dependencies = ["tool-make", "tool-bison", "tool-flex"]
 configure = [
     { args = ["make", "-C", "${source_dir}", "O=${build_dir}", "x86_64_defconfig"] },
     { args = ["${source_dir}/scripts/config", "--file", "${build_dir}/.config", "--enable", "CONFIG_64BIT"] },

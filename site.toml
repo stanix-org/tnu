@@ -10,6 +10,7 @@ artifact_url = "https://github.com/stanix-org/tnu/releases/download/nightly-arti
 
 imports = [
 	"packages/linux.toml",
+	"packages/make.toml",
 	"packages/bison.toml",
 	"packages/flex.toml",
 	"packages/autoconf.toml",

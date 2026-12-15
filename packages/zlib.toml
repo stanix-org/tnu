@@ -9,6 +9,7 @@ subdir = "zlib-1.4"
 name = "tool-zlib"
 version = "1.4"
 source = "zlib"
+build_dependencies = ["tool-make"]
 configure = [
 	{ args = ["${source_dir}/configure", "--prefix=${prefix}"] },
 ]

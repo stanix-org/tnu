@@ -10,6 +10,7 @@ name    = "tool-automake-1.15"
 version = "1.15.1"
 source  = "automake-1.15"
 dependencies = ["tool-autoconf-2.69"]
+build_dependencies = ["tool-make"]
 configure = [
 	{ args = ["${source_dir}/configure", "--prefix=${prefix}"] },
 ]
@@ -32,6 +33,7 @@ name    = "tool-automake-1.18"
 version = "1.18.1"
 source  = "automake-1.18"
 dependencies = ["tool-autoconf-2.72"]
+build_dependencies = ["tool-make"]
 configure = [
 	{ args = ["${source_dir}/configure", "--prefix=${prefix}"] },
 ]

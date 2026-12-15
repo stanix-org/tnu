@@ -44,7 +44,7 @@ name = "tool-gcc"
 version = "12.2.0"
 source = "gcc"
 dependencies = ["tool-binutils", "tool-gmp", "tool-mpfr", "tool-mpc", "tool-zlib"]
-build_dependencies = ["glibc"]
+build_dependencies = ["glibc", "tool-make"]
 configure = [
 	{ args = [
 		"${SOURCE_DIR}/configure",

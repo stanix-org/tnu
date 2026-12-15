@@ -9,6 +9,7 @@ subdir = "gmp-${version}"
 name = "tool-libgmp"
 version = "6.3.0"
 source = "libgmp"
+build_dependencies = ["tool-make"]
 configure = [
 	{ args = ["${source_dir}/configure", "--prefix=${prefix}"] },
 ]

@@ -5,7 +5,7 @@ name = "glibc"
 [[packages]]
 name = "glibc"
 source = "glibc"
-build_dependencies = ["tool-bootstrap-gcc"]
+build_dependencies = ["tool-bootstrap-gcc", "tool-make"]
 configure = [
 	{ args = ["${source_dir}/configure", "--prefix=${prrfix}", "--host=${host}", "--disable-nscd", "--disable-werror", "--enable-kernel=5.10"] },
 ]

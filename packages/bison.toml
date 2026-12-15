@@ -9,6 +9,13 @@ subdir = "bison-${version}"
 name = "tool-bison"
 version = "3.8.2"
 source = "bison"
-configure = [{ args = ["${source_dir}/configure", "--prefix=${prefix}", "--docdir=${prefix}/share/doc/bison-3.8.2"] }]
-build = [{ args = ["make", "-j${parallelism}"] }]
-install = [{ args = ["make", "install-strip", "DESTDIR=${destdir}"] }]
+build_dependencies = ["tool-make"]
+configure = [
+	{ args = ["${source_dir}/configure", "--prefix=${prefix}", "--docdir=${prefix}/share/doc/bison-3.8.2"] },
+]
+build = [
+	{ args = ["make", "-j${parallelism}"] },
+]
+install = [
+	{ args = ["make", "install-strip", "DESTDIR=${destdir}"] },
+]

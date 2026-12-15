@@ -9,8 +9,13 @@ subdir = "flex-${version}"
 name = "tool-flex"
 version = "2.6.4"
 source = "flex"
-configure = [{ args = ["${source_dir}/configure", "--prefix=${prefix}", "--docdir=${prefix}/share/doc/flex-2.6.4"] }]
-build = [{ args = ["make", "-j${parallelism}"] }]
+build_dependencies = ["tool-make"]
+configure = [
+	{ args = ["${source_dir}/configure", "--prefix=${prefix}", "--docdir=${prefix}/share/doc/flex-2.6.4"] },
+]
+build = [
+	{ args = ["make", "-j${parallelism}"] },
+]
 install = [
     { args = ["make", "install-strip", "DESTDIR=${destdir}"] },
     { args = ["ln", "-sfv", "flex",   "${destdir}${prefix}/bin/lex"] },
