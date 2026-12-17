@@ -3,16 +3,17 @@ name = "gcc"
 version = "12.2.0"
 tar = "${gnu_mirror}/gnu/gcc/gcc-${version}/gcc-${version}.tar.gz"
 hash = "ac6b317eb4d25444d87cf29c0d141dedc1323a1833ec9995211b13e1a851261c"
-subdir = "gcc-12.2.0"
+subdir = "gcc-${version}"
 
 [[tools]]
 name = "tool-bootstrap-gcc"
 version = "12.2.0"
 source = "gcc"
-dependencies = ["tool-binutils", "tool-gmp", "tool-mpfr", "tool-mpc", "tool-zlib"]
+dependencies = ["tool-binutils", "tool-libgmp", "tool-libmpfr", "tool-libmpc", "tool-zlib"]
+build_dependencies = ["tool-make"]
 configure = [
 	{ args = [
-		"${SOURCE_DIR}/configure",
+		"${source_dir}/configure",
 		"--target=${host}",
 		"--prefix=${prefix}",
 		"--with-sysroot=${sysroot}",
@@ -43,11 +44,11 @@ install = [
 name = "tool-gcc"
 version = "12.2.0"
 source = "gcc"
-dependencies = ["tool-binutils", "tool-gmp", "tool-mpfr", "tool-mpc", "tool-zlib"]
+dependencies = ["tool-binutils", "tool-libgmp", "tool-libmpfr", "tool-libmpc", "tool-zlib"]
 build_dependencies = ["glibc", "tool-make"]
 configure = [
 	{ args = [
-		"${SOURCE_DIR}/configure",
+		"${source_dir}/configure",
 		"--target=${host}",
 		"--prefix=${prefix}",
 		"--with-sysroot=${sysroot}",

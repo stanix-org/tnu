@@ -17,6 +17,8 @@ imports = [
 	"packages/automake.toml",
 	"packages/pkgconf.toml",
 	"packages/binutils.toml",
+	"packages/gcc.toml",
+	"packages/glibc.toml",
 	"packages/zlib.toml",
 	"packages/libgmp.toml",
 	"packages/libmpc.toml",

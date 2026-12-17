@@ -1,10 +1,15 @@
 [[sources]]
 name = "glibc"
-# TODO
+version = "2.42"
+tar = "${gnu_mirror}/glibc/glibc-${version}.tar.gz"
+hash = "d4468d3e3267068c1b0623ca6424aac9a28766df774c8d8fb4978127fca7125a"
+subdir = "glibc-${version}"
 
 [[packages]]
 name = "glibc"
 source = "glibc"
+version = "2.42"
+dependencies = ["linux-headers"]
 build_dependencies = ["tool-bootstrap-gcc", "tool-make"]
 configure = [
 	{ args = ["${source_dir}/configure", "--prefix=${prrfix}", "--host=${host}", "--disable-nscd", "--disable-werror", "--enable-kernel=5.10"] },
