@@ -37,7 +37,7 @@ tinx_bootstrap_project () {
 tinx_bootstrap () {
 	tinx_bootstrap_project "libutils" "https://github.com/stanix-org/libutils" "d718745faaa78704e57ba7775420cc04c34b515a"
 	tinx_bootstrap_project "libtoml" "https://github.com/stanix-org/libtoml" "754a07da2a3dae81af73509083c1a0230f039bba"
-	tinx_bootstrap_project "tinx" "https://github.com/stanix-org/tinx" "87ab5b579130c78990adbf36be6031ee5104b50a"
+	tinx_bootstrap_project "tinx" "https://github.com/stanix-org/tinx" "8a50cc68f40907016a2bca5479ba73d1c49444cd"
 }
 
 BUILD_DIR="$PWD"

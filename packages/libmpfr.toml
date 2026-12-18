@@ -15,7 +15,7 @@ configure = [
 	{ args = [
 		"${source_dir}/configure",
 		"--prefix=${prefix}",
-		"--with-gmp=${prefix}/../tool-libgmp",
+		"--with-gmp=${tools_dir}/tool-libgmp",
 	] },
 ]
 build = [

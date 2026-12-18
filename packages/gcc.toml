@@ -1,7 +1,7 @@
 [[sources]]
 name = "gcc"
 version = "12.2.0"
-tar = "${gnu_mirror}/gnu/gcc/gcc-${version}/gcc-${version}.tar.gz"
+tar = "${gnu_mirror}/gcc/gcc-${version}/gcc-${version}.tar.gz"
 hash = "ac6b317eb4d25444d87cf29c0d141dedc1323a1833ec9995211b13e1a851261c"
 subdir = "gcc-${version}"
 
@@ -29,10 +29,10 @@ configure = [
 		"--disable-shared",
 		"--with-pic",
 		"--enable-threads=posix",
-		"--with-gmp=${prefix}/../gmp",
-		"--with-mpfr=${prefix}/../mpfr",
-		"--with-mpc=${prefix}/../mpc",
-		"--with-zlib=${prefix}/../zlib",
+		"--with-gmp=${tools_dir}/tool-libgmp",
+		"--with-mpfr=${tools_dir}/tool-libmpfr",
+		"--with-mpc=${tools_dir}/tool-libmpc",
+		"--with-zlib=${tools_dir}/tool-zlib",
 	] },
 ]
 build = [
@@ -61,10 +61,10 @@ configure = [
 		"--enable-shared",
 		"--with-pic",
 		"--enable-threads=posix",
-		"--with-gmp=${prefix}/../gmp",
-		"--with-mpfr=${prefix}/../mpfr",
-		"--with-mpc=${prefix}/../mpc",
-		"--with-zlib=${prefix}/../zlib",
+		"--with-gmp=${tools_dir}/tool-libgmp",
+		"--with-mpfr=${tools_dir}/tool-libmpfr",
+		"--with-mpc=${tools_dir}/tool-libmpc",
+		"--with-zlib=${tools_dir}/tool-zlib",
 	] },
 ]
 build = [
