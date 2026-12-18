@@ -17,6 +17,8 @@ configure = [
 		"--target=${host}",
 		"--prefix=${prefix}",
 		"--with-sysroot=${sysroot}",
+		"--without-headers",
+		"--disable-fixincludes", # because we don't have headers yet
 		"--disable-nls",
 		"--enable-languages=c,c++",
 		"--enable-initfini-array",
@@ -24,7 +26,7 @@ configure = [
 		"--disable-libgomp",
 		"--disable-libquadmath",
 		"--disable-libssp",
-		"--enable-shared",
+		"--disable-shared",
 		"--with-pic",
 		"--enable-threads=posix",
 		"--with-gmp=${prefix}/../gmp",
