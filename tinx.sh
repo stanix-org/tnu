@@ -27,9 +27,13 @@ tinx_bootstrap_project () {
 	git -C "$PROJECT_SOURCE_DIR" checkout "$COMMIT"
 
 	mkdir -p "$PROJECT_BUILD_DIR"
-	(cd "$PROJECT_BUILD_DIR" && "$PROJECT_SOURCE_DIR/configure" --prefix="$BOOTSTRAP_ENV")
-	make -C "$PROJECT_BUILD_DIR"
-	make -C "$PROJECT_BUILD_DIR" install
+	(
+		export LIBRARY_PATH="$BOOTSTRAP_ENV/lib:$LIBRARY_PATH"
+	export CPATH="$BOOTSTRAP_ENV/include:$CPATH"
+		(cd "$PROJECT_BUILD_DIR" && "$PROJECT_SOURCE_DIR/configure" --prefix="$BOOTSTRAP_ENV")
+		make -C "$PROJECT_BUILD_DIR"
+		make -C "$PROJECT_BUILD_DIR" install
+	)
 
 	touch "$PROJECT_BUILD_DIR/.tinx-bootstrapped-$COMMIT"
 }
@@ -73,8 +77,6 @@ set -e
 mkdir -p "$BOOTSTRAP_ENV/lib" "$BOOTSTRAP_ENV/bin" "$BOOTSTRAP_ENV/include"
 export PATH="$BOOTSTRAP_ENV/bin:$PATH"
 export LD_LIBRARY_PATH="$BOOTSTRAP_ENV/lib:$LD_LIBRARY_PATH"
-export LIBRARY_PATH="$BOOTSTRAP_ENV/lib:$LIBRARY_PATH"
-export CPATH="$BOOTSTRAP_ENV/include:$CPATH"
 
 tinx_bootstrap
 
