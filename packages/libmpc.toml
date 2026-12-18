@@ -12,11 +12,17 @@ source = "libmpc"
 dependencies = ["tool-libgmp", "tool-libmpfr"]
 build_dependencies = ["tool-make"]
 configure = [
-	{ args = ["${source_dir}/configure", "--prefix=${prefix}"] },
+	{ args = [
+		"${source_dir}/configure",
+		"--prefix=${prefix}", 
+		"--with-gmp=${prefix}/../tool-libgmp", 
+		"--with-mpfr=${prefix}/../tool-libmpfr",
+	] },
 ]
 build = [
 	{ args = ["make", "-j${parallelism}"] },
 ]
 install = [
 	{ args = ["make", "install", "DESTDIR=${destdir}"] },
+	{ args = ["rm", "-f", "${destdir}${prefix}/lib/libmpc.la"] },
 ]

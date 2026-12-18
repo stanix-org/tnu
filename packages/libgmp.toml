@@ -23,4 +23,5 @@ build = [
 ]
 install = [
 	{ args = ["make", "install-strip", "DESTDIR=${destdir}"] },
+	{ args = ["rm", "-f", "${destdir}${prefix}/lib/libgmp.la"] },
 ]
