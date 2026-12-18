@@ -7,7 +7,7 @@ subdir = "gmp-${version}"
 prepare = [
 	# make the long long test compatible with c23
 	# in order to support gcc 15+
-	{ args = ["sed", "-i", "/long long t1;/,+1s/()/(...)/", "configure"] },
+	{ args = ["sed", "-i", "/long long t1;/,+1s/g()/g(int, t1 const *, t1, t2, t1 const *, int)/", "configure"] },
 ]
 
 [[tools]]
