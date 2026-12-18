@@ -16,7 +16,7 @@ version = "6.3.0"
 source = "libgmp"
 build_dependencies = ["tool-make"]
 configure = [
-	{ args = ["${source_dir}/configure", "--prefix=${prefix}"] },
+	{ args = ["${source_dir}/configure", "--prefix=${prefix}", "--disable-static"] },
 ]
 build = [
 	{ args = ["make", "-j${parallelism}"] },

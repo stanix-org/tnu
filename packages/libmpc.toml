@@ -14,7 +14,8 @@ build_dependencies = ["tool-make"]
 configure = [
 	{ args = [
 		"${source_dir}/configure",
-		"--prefix=${prefix}", 
+		"--prefix=${prefix}",
+		"--disable-static",
 		"--with-gmp=${tools_dir}/tool-libgmp", 
 		"--with-mpfr=${tools_dir}/tool-libmpfr",
 	] },

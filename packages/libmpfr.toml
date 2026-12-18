@@ -15,6 +15,7 @@ configure = [
 	{ args = [
 		"${source_dir}/configure",
 		"--prefix=${prefix}",
+		"--disable-static",
 		"--with-gmp=${tools_dir}/tool-libgmp",
 	] },
 ]

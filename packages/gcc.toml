@@ -10,25 +10,28 @@ name = "tool-bootstrap-gcc"
 version = "12.2.0"
 source = "gcc"
 dependencies = ["tool-binutils", "tool-libgmp", "tool-libmpfr", "tool-libmpc", "tool-zlib"]
-build_dependencies = ["tool-make"]
+build_dependencies = ["tool-make", "linux-headers"]
 configure = [
 	{ args = [
 		"${source_dir}/configure",
 		"--target=${host}",
 		"--prefix=${prefix}",
 		"--with-sysroot=${sysroot}",
+		"--with-newlib", # no working libc yet
 		"--without-headers",
-		"--disable-fixincludes", # because we don't have headers yet
 		"--disable-nls",
 		"--enable-languages=c,c++",
 		"--enable-initfini-array",
 		"--disable-multilib",
 		"--disable-libgomp",
 		"--disable-libquadmath",
+		"--disable-libatomic",
 		"--disable-libssp",
+		"--disable-libvtv",
 		"--disable-shared",
+		"--disable-threads",
+		"--disable-libstdcxx",
 		"--with-pic",
-		"--enable-threads=posix",
 		"--with-gmp=${tools_dir}/tool-libgmp",
 		"--with-mpfr=${tools_dir}/tool-libmpfr",
 		"--with-mpc=${tools_dir}/tool-libmpc",

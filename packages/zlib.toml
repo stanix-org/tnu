@@ -11,7 +11,7 @@ version = "1.4"
 source = "zlib"
 build_dependencies = ["tool-make"]
 configure = [
-	{ args = ["${source_dir}/configure", "--prefix=${prefix}"] },
+	{ args = ["${source_dir}/configure", "--prefix=${prefix}", "--disable-static"] },
 ]
 build = [
 	{ args = ["make", "-j${parallelism}"] },

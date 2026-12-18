@@ -25,5 +25,5 @@ build = [
     { args = ["make", "-C", "${source_dir}", "O=${build_dir}", "headers"] },
 ]
 install = [
-    { args = ["make", "-C", "${source_dir}", "O=${build_dir}", "install_headers", "INSTALL_HDR_PATH=${destdir}${prefix}"] },
+    { args = ["make", "-C", "${source_dir}", "O=${build_dir}", "headers_install", "INSTALL_HDR_PATH=${destdir}${prefix}"] },
 ]
