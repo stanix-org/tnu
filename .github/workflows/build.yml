@@ -22,8 +22,16 @@ jobs:
           echo "ARTIFACTS_REPO=nightly-artifacts" >> "$GITHUB_ENV"
         fi
 
+    - name: Select xbps repository
+      run: |
+        if [ "${{ github.ref_name }}" = "main" ] ; then
+          echo "PACKAGES_REPO=stable" >> "$GITHUB_ENV"
+        else
+          echo "PACKAGES_REPO=nightly" >> "$GITHUB_ENV"
+        fi
+
     - name: Initalize build
-      run: mkdir -p build && ./tinx.sh -C build --container root --auto-pull --artifact-url "https://github.com/stanix-org/tnu/releases/download/$ARTIFACTS_REPO" init ..
+      run: mkdir -p build && ./tinx.sh -C build --container root --auto-pull --artifact-url "https://github.com/stanix-org/tnu/releases/download/$ARTIFACTS_REPO" --repository "$PACKAGES_REPO" init ..
 
     - name: Check
       run: ./tinx.sh -C build check
@@ -31,8 +39,17 @@ jobs:
     - name: Build tools
       run: sudo ./tinx.sh -C build package tool-flex tool-bison tool-binutils tool-libgmp tool-libmpfr tool-libmpc tool-zlib tool-bootstrap-gcc tool-libpopt tool-rsync tool-perl tool-openssl tool-cmake tool-libarchive tool-xbps
 
+    - name: Build packages
+      run: sudo ./tinx.sh -C build package linux-headers
+
     - name: Upload build artifacts
       if: github.event_name == 'push'
       run: gh release upload --clobber "$ARTIFACTS_REPO" build/tools/*.tar.gz
+      env:
+        GH_TOKEN: ${{ github.token }}
+
+    - name: Upload packages
+      if: github.event_name == 'push'
+      run: gh release upload --clobber "$PACKAGES_REPO-packages" build/packages/*.xbps build/packages/*-repodata
       env:
         GH_TOKEN: ${{ github.token }}
