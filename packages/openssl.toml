@@ -8,13 +8,16 @@ subdir = "openssl-${version}"
 [[tools]]
 name = "tool-openssl"
 version = "4.1.1"
+revision = "1"
 source = "openssl"
 dependencies = ["tool-zlib"]
 build_dependencies = ["tool-make", "tool-perl"]
 configure = [
 	{ args = [
-		"${source_dir}/Configure",
+		"${source_dir}/config",
 		"--prefix=${prefix}",
+		"--openssldir=/etc/ssl",
+		"--libdir=lib",
 		"enable-zlib",
 		"--with-zlib-include=${tools_dir}/tool-zlib/include",
 		"--with-zlib-lib=${tools_dir}/tool-zlib/lib",
