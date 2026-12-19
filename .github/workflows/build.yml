@@ -14,8 +14,16 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v4
 
+    - name: Select artifact repository
+      run: |
+        if [ "${{ github.ref_name }}" = "main" ] ; then
+          echo "ARTIFACTS_REPO=stable-artifacts" >> "$GITHUB_ENV"
+        else
+          echo "ARTIFACTS_REPO=nightly-artifacts" >> "$GITHUB_ENV"
+        fi
+
     - name: Initalize build
-      run: mkdir -p build && ./tinx.sh -C build --container root --auto-pull init ..
+      run: mkdir -p build && ./tinx.sh -C build --container root --auto-pull --artifact-url "https://github.com/stanix-org/tnu/releases/download/$ARTIFACTS_REPO" init ..
 
     - name: Check
       run: ./tinx.sh -C build check
@@ -25,6 +33,6 @@ jobs:
 
     - name: Upload build artifacts
       if: github.event_name == 'push'
-      run: gh release upload --clobber nightly-artifacts build/tools/*.tar.gz
+      run: gh release upload --clobber "$ARTIFACTS_REPO" build/tools/*.tar.gz
       env:
         GH_TOKEN: ${{ github.token }}
