@@ -1,0 +1,41 @@
+[[sources]]
+name = "perl"
+version = "5.42.0"
+tar = "https://www.cpan.org/src/5.0/perl-${version}.tar.gz"
+hash = "3b855066b92491cb40e86affb1ca57d1a388aa43e51b91c7806a32c2f65f96c3"
+subdir = "perl-${version}"
+
+[[tools]]
+name = "tool-perl"
+version = "5.42.0"
+source = "perl"
+dependencies = ["tool-zlib"]
+build_dependencies = ["tool-make", "tool-rsync"]
+configure = [
+	# perl does not support out of tree builds
+	# so copy the source
+	{ args = ["rsync", "-ar", "${source_dir}/", "${build_dir}"] },
+	{ args = [
+		"sh", "Configure", "-des",
+		"-D", "prefix=${prefix}",
+		"-D", "vendorprefix=${prefix}",
+		"-D", "privlib=${prefix}/lib/perl5/5.42/core_perl",
+		"-D", "archlib=${prefix}/lib/perl5/5.42/core_perl",
+		"-D", "sitelib=${prefix}/lib/perl5/5.42/site_perl",
+		"-D", "sitearch=${prefix}/lib/perl5/5.42/site_perl",
+		"-D", "vendorlib=${prefix}/lib/perl5/5.42/vendor_perl",
+		"-D", "vendorarch=${prefix}/lib/perl5/5.42/vendor_perl",
+		"-D", "man1dir=${prefix}/share/man/man1",
+		"-D", "man3dir=${prefix}/share/man/man3",
+		"-D", "useshrplib",
+		"-D", "usethreads",
+	], env = [
+		"BUILD_ZLIB=false",
+	]},
+]
+build = [
+	{ args = ["make", "-j${parallelism}"], env = ["BUILD_ZLIB=false"] },
+]
+install = [
+	{ args = ["make", "install", "DESTDIR=${destdir}"], env = ["BUILD_ZLIB=false"] },
+]

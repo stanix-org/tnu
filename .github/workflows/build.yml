@@ -29,7 +29,7 @@ jobs:
       run: ./tinx.sh -C build check
 
     - name: Build tools
-      run: sudo ./tinx.sh -C build package tool-flex tool-bison tool-binutils tool-libgmp tool-libmpfr tool-libmpc tool-zlib tool-bootstrap-gcc tool-libpopt tool-rsync
+      run: sudo ./tinx.sh -C build package tool-flex tool-bison tool-binutils tool-libgmp tool-libmpfr tool-libmpc tool-zlib tool-bootstrap-gcc tool-libpopt tool-rsync tool-perl
 
     - name: Upload build artifacts
       if: github.event_name == 'push'

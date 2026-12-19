@@ -21,6 +21,7 @@ imports = [
 	"packages/glibc.toml",
 	"packages/zlib.toml",
 	"packages/rsync.toml",
+	"packages/perl.toml",
 	"packages/libpopt.toml",
 	"packages/libgmp.toml",
 	"packages/libmpc.toml",
