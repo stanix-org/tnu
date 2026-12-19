@@ -1,0 +1,22 @@
+[[sources]]
+name = "libpopt"
+version = "1.19"
+tar = "https://ftp.osuosl.org/pub/rpm/popt/releases/popt-1.x/popt-${version}.tar.gz"
+hash = "c25a4838fc8e4c1c8aacb8bd620edb3084a3d63bf8987fdad3ca2758c63240f9"
+subdir = "popt-${version}"
+
+[[tools]]
+name = "tool-libpopt"
+version = "1.19"
+source = "libpopt"
+build_dependencies = ["tool-make"]
+configure = [
+	{ args = ["${source_dir}/configure", "--prefix=${prefix}", "--disable-static", "LDFLAGS= -Wl,--undefined-version"] },
+]
+build = [
+	{ args = ["make", "-j${parallelism}"] },
+]
+install = [
+	{ args = ["make", "install", "DESTDIR=${destdir}"] },
+	{ args = ["rm", "-f", "${destdir}${prefix}/lib/libpopt.la"] },
+]

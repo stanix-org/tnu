@@ -1,0 +1,33 @@
+[[sources]]
+name = "rsync"
+version = "3.5.2"
+tar = "https://www.samba.org/ftp/rsync/src/rsync-${version}.tar.gz"
+hash = "a10d591825251e070f74c98df3daad195def4ed81b4a2de16169026aea33f6c8"
+subdir = "rsync-${version}"
+
+[[tools]]
+name = "tool-rsync"
+version = "3.5.2"
+source = "rsync"
+dependencies = ["tool-zlib", "tool-libpopt"]
+build_dependencies = ["tool-make"]
+configure = [
+	{ args = [
+		"${source_dir}/configure",
+		"--prefix=${prefix}",
+		"--without-included-zlib",
+		"--disable-xxhash",
+		"--disable-zstd",
+		"--disable-lz4",
+		"--disable-openssl",
+		"--disable-idn",
+		"CPPFLAGS=-I${tools_dir}/tool-zlib/include -I${tools_dir}/tool-libpopt/include",
+		"LDFLAGS=-L${tools_dir}/tool-zlib/lib -L${tools_dir}/tool-libpopt/lib",
+	] },
+]
+build = [
+	{ args = ["make", "-j${parallelism}"] },
+]
+install = [
+	{ args = ["make", "install", "DESTDIR=${destdir}"] },
+]
