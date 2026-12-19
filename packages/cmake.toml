@@ -1,0 +1,30 @@
+[[sources]]
+name = "cmake"
+version = "4.0.0"
+tar = "https://github.com/Kitware/CMake/releases/download/v${version}/cmake-${version}.tar.gz"
+hash = "ddc54ad63b87e153cf50be450a6580f1b17b4881de8941da963ff56991a4083b"
+subdir = "cmake-${version}"
+
+[[tools]]
+name = "tool-cmake"
+version = "4.0.0"
+source = "cmake"
+dependencies = ["tool-pkgconf", "tool-zlib"]
+build_dependencies = ["tool-make"]
+configure = [
+	{ args = [
+		"${source_dir}/configure",
+		"--prefix=${prefix}",
+		"--parallel=${parallelism}",
+		"--system-zlib",
+		"--",
+		"-DZLIB_ROOT=${tools_dir}/tool-zlib",
+		"-DCMAKE_PREFIX_PATH=${tools_dir}/tool-zlib",
+	] },
+]
+build = [
+	{ args = ["make", "-j${parallelism}"] },
+]
+install = [
+	{ args = ["make", "install", "DESTDIR=${destdir}"] },
+]

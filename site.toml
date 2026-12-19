@@ -11,6 +11,7 @@ artifact_url = "https://github.com/stanix-org/tnu/releases/download/stable-artif
 imports = [
 	"packages/linux.toml",
 	"packages/make.toml",
+	"packages/cmake.toml",
 	"packages/bison.toml",
 	"packages/flex.toml",
 	"packages/autoconf.toml",
