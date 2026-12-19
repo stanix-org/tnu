@@ -28,6 +28,7 @@ imports = [
 	"packages/libgmp.toml",
 	"packages/libmpc.toml",
 	"packages/libmpfr.toml",
+	"packages/libarchive.toml",
 ]
 
 options = [

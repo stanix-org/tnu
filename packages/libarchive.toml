@@ -1,0 +1,25 @@
+[[sources]]
+name = "libarchive"
+version = "3.8.11"
+tar = "https://github.com/libarchive/libarchive/releases/download/v${version}/libarchive-${version}.tar.gz"
+hash = "a3dc0872b1b39da34dc18ef1b944f0f11ffd37425d70ae04be679279f1cf43d2"
+subdir = "libarchive-${version}"
+
+[[tools]]
+name = "tool-libarchive"
+version = "3.8.11"
+source = "libarchive"
+dependencies = ["tool-zlib"]
+build_dependencies = ["tool-make"]
+configure = [
+	{ args = ["${source_dir}/configure", "--prefix=${prefix}", "--disable-static"] },
+]
+build = [
+	{ args = ["make", "-j${parallelism}"] },
+]
+install = [
+	{ args = ["make", "install-strip", "DESTDIR=${destdir}"] },
+	{ args = ["rm", "-f", "${destdir}${prefix}/lib/libarchive.la"] },
+	# make bsdunzip usable as unzip
+	{ args = ["ln", "-sfv", "bsdunzip", "${destdir}${prefix}/bin/unzip"] },
+]

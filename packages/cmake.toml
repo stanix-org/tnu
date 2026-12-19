@@ -9,8 +9,7 @@ subdir = "cmake-${version}"
 name = "tool-cmake"
 version = "4.0.0"
 source = "cmake"
-dependencies = ["tool-pkgconf", "tool-zlib"]
-build_dependencies = ["tool-make"]
+dependencies = ["tool-pkgconf", "tool-zlib", "tool-make"]
 configure = [
 	{ args = [
 		"${source_dir}/configure",
