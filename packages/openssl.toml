@@ -1,0 +1,28 @@
+[[sources]]
+name = "openssl"
+version = "4.1.1"
+tar = "https://github.com/openssl/openssl/releases/download/openssl-${version}/openssl-${version}.tar.gz"
+hash = "cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62"
+subdir = "openssl-${version}"
+
+[[tools]]
+name = "tool-openssl"
+version = "4.1.1"
+source = "openssl"
+dependencies = ["tool-zlib"]
+build_dependencies = ["tool-make", "tool-perl"]
+configure = [
+	{ args = [
+		"${source_dir}/Configure",
+		"--prefix=${prefix}",
+		"enable-zlib",
+		"--with-zlib-include=${tools_dir}/tool-zlib/include",
+		"--with-zlib-lib=${tools_dir}/tool-zlib/lib",
+	] },
+]
+build = [
+	{ args = ["make", "-j${parallelism}"] },
+]
+install = [
+	{ args = ["make", "install", "DESTDIR=${destdir}"] },
+]
