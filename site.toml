@@ -12,6 +12,7 @@ imports = [
 	"packages/linux.toml",
 	"packages/make.toml",
 	"packages/cmake.toml",
+	"packages/xbps.toml",
 	"packages/bison.toml",
 	"packages/flex.toml",
 	"packages/autoconf.toml",

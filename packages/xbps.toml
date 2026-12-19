@@ -1,0 +1,33 @@
+[[sources]]
+name = "xbps"
+version = "0.60.7"
+git = "https://github.com/void-linux/xbps"
+tag = "${version}"
+
+[[tools]]
+name = "tool-xbps"
+version = "0.60.7"
+source = "xbps"
+dependencies = ["tool-zlib", "tool-openssl", "tool-libarchive"]
+build_dependencies = ["tool-make", "tool-rsync", "tool-pkgconf"]
+configure = [
+	# xbps does not support out of tree builds
+	# so we copy the source
+	{ args = ["rsync", "-ar", "${source_dir}/", "${build_dir}"] },
+	{ args = ["./configure", "--prefix=${prefix}"], env = [
+		"""
+PKG_CONFIG_PATH=\
+${tools_dir}/tool-zlib/lib/pkgconfig:\
+${tools_dir}/tool-openssl/lib/pkgconfig:\
+${tools_dir}/tool-libarchive/lib/pkgconfig\
+""",
+		# xbps uses some deprecated OpenSSL functions
+		"CFLAGS=-Wno-error"
+	] },
+]
+build = [
+	{ args = ["make", "-j${parallelism}"] },
+]
+install = [
+	{ args = ["make", "install", "DESTDIR=${destdir}"] },
+]
