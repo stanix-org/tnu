@@ -4,10 +4,10 @@ version = "6.3.0"
 tar = "${gnu_mirror}/gmp/gmp-${version}.tar.xz"
 hash = "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
 subdir = "gmp-${version}"
-prepare = [
+patches = [
 	# make the long long test compatible with c23
 	# in order to support gcc 15+
-	{ args = ["sed", "-i", "/long long t1;/,+1s/g()/g(int, t1 const *, t1, t2, t1 const *, int)/", "configure"] },
+	"${top}/patches/libgmp/1-fix-long-long-test.patch",
 ]
 
 [[tools]]
